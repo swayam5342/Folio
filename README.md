@@ -178,13 +178,15 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 **3. Start it**
 
 ```bash
-docker compose up --build
+docker compose up
 ```
+
+This pulls `ghcr.io/swayam5342/folio-api` and `ghcr.io/swayam5342/folio-web` (amd64). Use `docker compose up --build` to build them from source instead.
 
 **4. Open <http://localhost:8080> and create an account**
 
 > [!NOTE]
-> The first build takes several minutes: it downloads CPU-only PyTorch and the embedding model (~130 MB) into the image. After that, the app needs no internet access except for calls to Groq.
+> The backend image is large: it includes CPU-only PyTorch, the embedding model and the reranker. Once it is running, the app needs no internet access except for calls to Groq.
 
 > [!WARNING]
 > Data persists in two Docker volumes, `pgdata` (database) and `uploads` (files). `docker compose down` keeps them; `docker compose down -v` deletes everything.
