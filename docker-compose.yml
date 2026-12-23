@@ -19,6 +19,7 @@ services:
       retries: 20
 
   backend:
+    image: ghcr.io/swayam5342/folio-api:latest
     build: ./backend
     restart: unless-stopped
     env_file: .env
@@ -39,6 +40,7 @@ services:
       start_period: 20s
 
   frontend:
+    image: ghcr.io/swayam5342/folio-web:latest
     build: ./frontend
     restart: unless-stopped
     ports:
